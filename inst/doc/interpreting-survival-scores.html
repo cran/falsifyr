@@ -344,6 +344,12 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 <p>The survival score is a communication device, not a formal
 probability that a claim is true. It summarizes how easily the named
 claim died under the attacks that were run.</p>
+<p>Scoring penalizes killed attack families and the worst recorded kill
+severity, rather than counting every killed variant. Repeating the same
+variant or changing reporting priority does not change the score. Read
+the score together with <code>result$coverage</code>: unavailable
+attacks and unfinished searches are not evidence of resilience. Runs
+with no completed evidence receive no score.</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(falsifyr)</span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>fragile_fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(score <span class="sc">~</span> treatment <span class="sc">+</span> age <span class="sc">+</span> baseline_score, <span class="at">data =</span> fragile_trial)</span>
@@ -384,8 +390,9 @@ collapsing everywhere.</li>
 claim.</li>
 <li><code>COLLAPSES</code>: the claim dies under multiple or very small
 perturbations.</li>
-<li><code>UNTESTED</code>: the object supports claim extraction, but not
-enough retained data are available for perturbation attacks.</li>
+<li><code>UNTESTED</code>: no requested attack produced completed
+evidence. This includes limited model objects, unavailable methods, and
+runs stopped before evidence could be obtained.</li>
 </ul>
 <p>The safest interpretation is always attack-specific: a row-deletion
 kill, missing-data kill, or measurement-error kill tells you which

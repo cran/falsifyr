@@ -366,24 +366,24 @@ question is:</p>
 <span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a><span class="co">#&gt; formula: score ~ treatment + age + baseline_score</span></span>
 <span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a><span class="co">#&gt; estimate: 0.443</span></span>
 <span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a><span class="co">#&gt; p-value: 0.041</span></span>
-<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a><span class="co">#&gt; confidence interval: [0.0251, 0.861]</span></span>
+<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a><span class="co">#&gt; confidence interval: [0.0177, 0.868]</span></span>
 <span id="cb1-21"><a href="#cb1-21" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb1-22"><a href="#cb1-22" tabindex="-1"></a><span class="co">#&gt; Verdict</span></span>
-<span id="cb1-23"><a href="#cb1-23" tabindex="-1"></a><span class="co">#&gt; COLLAPSES | survival score: 0/100</span></span>
+<span id="cb1-23"><a href="#cb1-23" tabindex="-1"></a><span class="co">#&gt; COLLAPSES | survival score: 11/100</span></span>
 <span id="cb1-24"><a href="#cb1-24" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb1-25"><a href="#cb1-25" tabindex="-1"></a><span class="co">#&gt; Smallest kill</span></span>
-<span id="cb1-26"><a href="#cb1-26" tabindex="-1"></a><span class="co">#&gt; Binary label flip: 50% kill rate after flipping 1.0% of treatment labels</span></span>
-<span id="cb1-27"><a href="#cb1-27" tabindex="-1"></a><span class="co">#&gt; Method: binary_flip</span></span>
-<span id="cb1-28"><a href="#cb1-28" tabindex="-1"></a><span class="co">#&gt; Variable: treatment</span></span>
+<span id="cb1-26"><a href="#cb1-26" tabindex="-1"></a><span class="co">#&gt; Influential row deletion: remove 1 row -&gt; p = 0.069</span></span>
+<span id="cb1-27"><a href="#cb1-27" tabindex="-1"></a><span class="co">#&gt; Rows: 43</span></span>
+<span id="cb1-28"><a href="#cb1-28" tabindex="-1"></a><span class="co">#&gt; Method: ranked</span></span>
 <span id="cb1-29"><a href="#cb1-29" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb1-30"><a href="#cb1-30" tabindex="-1"></a><span class="co">#&gt; Weakest assumptions</span></span>
-<span id="cb1-31"><a href="#cb1-31" tabindex="-1"></a><span class="co">#&gt; 1. Measurement error: 50% kill rate after flipping 1.0% of treatment labels</span></span>
-<span id="cb1-32"><a href="#cb1-32" tabindex="-1"></a><span class="co">#&gt; 2. Row deletion / influence: remove 1 row -&gt; p = 0.069</span></span>
-<span id="cb1-33"><a href="#cb1-33" tabindex="-1"></a><span class="co">#&gt; 3. Missing data: Median imputation -&gt; p = 0.109</span></span>
+<span id="cb1-31"><a href="#cb1-31" tabindex="-1"></a><span class="co">#&gt; 1. Row deletion / influence: remove 1 row -&gt; p = 0.069</span></span>
+<span id="cb1-32"><a href="#cb1-32" tabindex="-1"></a><span class="co">#&gt; 2. Missing data: Median imputation -&gt; p = 0.109</span></span>
+<span id="cb1-33"><a href="#cb1-33" tabindex="-1"></a><span class="co">#&gt; 3. Missing data: Mean imputation -&gt; p = 0.097</span></span>
 <span id="cb1-34"><a href="#cb1-34" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb1-35"><a href="#cb1-35" tabindex="-1"></a><span class="co">#&gt; Died under</span></span>
-<span id="cb1-36"><a href="#cb1-36" tabindex="-1"></a><span class="co">#&gt; Binary label flip; Influential row deletion; Median imputation; Mean</span></span>
-<span id="cb1-37"><a href="#cb1-37" tabindex="-1"></a><span class="co">#&gt; imputation; Mode/explicit-missing imputation; Outcome noise</span></span>
+<span id="cb1-36"><a href="#cb1-36" tabindex="-1"></a><span class="co">#&gt; Influential row deletion; Median imputation; Mean imputation;</span></span>
+<span id="cb1-37"><a href="#cb1-37" tabindex="-1"></a><span class="co">#&gt; Mode/explicit-missing imputation; Binary label flip; Outcome noise</span></span>
 <span id="cb1-38"><a href="#cb1-38" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb1-39"><a href="#cb1-39" tabindex="-1"></a><span class="co">#&gt; Survived</span></span>
 <span id="cb1-40"><a href="#cb1-40" tabindex="-1"></a><span class="co">#&gt; Missingness-indicator imputation; Predictor noise: age</span></span>
@@ -391,29 +391,33 @@ question is:</p>
 <span id="cb1-42"><a href="#cb1-42" tabindex="-1"></a><span class="co">#&gt; A killed claim is fragile under an attack; that does not prove it is false.</span></span>
 <span id="cb1-43"><a href="#cb1-43" tabindex="-1"></a><span class="co">#&gt; Use plot(x) for survival map.</span></span>
 <span id="cb1-44"><a href="#cb1-44" tabindex="-1"></a><span class="co">#&gt; Use report(x, &quot;attack.html&quot;) for full report.</span></span></code></pre></div>
-<p>The headline is the smallest kill. In the attack table,
-<code>leaderboard_rank</code> orders perturbations by lethality and kill
-distance.</p>
+<p>The headline is the smallest kill found within the stated search. The
+attack table orders killed claims first, then uses the declared family
+priority and distance within each family. Distances in different units
+are not directly comparable. A minimum is certified only within an
+exhaustively evaluated finite search space.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>res<span class="sc">$</span>attacks[, <span class="fu">c</span>(<span class="st">&quot;leaderboard_rank&quot;</span>, <span class="st">&quot;attack_family&quot;</span>, <span class="st">&quot;attack_name&quot;</span>, <span class="st">&quot;status&quot;</span>, <span class="st">&quot;p_value&quot;</span>, <span class="st">&quot;explanation&quot;</span>)]</span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="co">#&gt; # A tibble: 8 × 6</span></span>
 <span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt;   leaderboard_rank attack_family     attack_name      status p_value explanation</span></span>
 <span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt;              &lt;int&gt; &lt;chr&gt;             &lt;chr&gt;            &lt;chr&gt;    &lt;dbl&gt; &lt;chr&gt;      </span></span>
-<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; 1                1 measurement_error Binary label fl… killed  0.0559 50% kill r…</span></span>
-<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; 2                2 row_deletion      Influential row… killed  0.0694 remove 1 r…</span></span>
-<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; 3                3 missingness       Median imputati… killed  0.109  Median imp…</span></span>
-<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; 4                4 missingness       Mean imputation  killed  0.0972 Mean imput…</span></span>
-<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; 5                5 missingness       Mode/explicit-m… killed  0.0972 Mode/expli…</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; 1                1 row_deletion      Influential row… killed  0.0694 remove 1 r…</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a><span class="co">#&gt; 2                2 missingness       Median imputati… killed  0.109  Median imp…</span></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co">#&gt; 3                3 missingness       Mean imputation  killed  0.0972 Mean imput…</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt; 4                4 missingness       Mode/explicit-m… killed  0.0972 Mode/expli…</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; 5                5 measurement_error Binary label fl… killed  0.0559 50% kill r…</span></span>
 <span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; 6                6 measurement_error Outcome noise    killed  0.0547 50% kill r…</span></span>
 <span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; 7                7 missingness       Missingness-ind… survi…  0.0367 Missingnes…</span></span>
 <span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; 8                8 measurement_error Predictor noise… survi…  0.0405 no 50% kil…</span></span></code></pre></div>
 <p>A killed claim is fragile under that attack. It does not prove that
 the original claim is false, and it does not say the perturbed analysis
 is preferable.</p>
-<p>Reports are static HTML files and can be written to temporary paths
-in scripted workflows.</p>
+<p>Reports are standalone HTML files with controls for selecting stored
+evidence. The controls do not refit models. Reports can be written to
+temporary paths in scripted workflows, or exported as Quarto documents
+and CSV tables.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>report_file <span class="ot">&lt;-</span> <span class="fu">report</span>(res, <span class="at">file =</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.html&quot;</span>))</span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="fu">basename</span>(report_file)</span>
-<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; [1] &quot;file54f41b5653a.html&quot;</span></span></code></pre></div>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; [1] &quot;file69ac4d141365.html&quot;</span></span></code></pre></div>
 
 
 
